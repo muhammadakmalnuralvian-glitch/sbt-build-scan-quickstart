@@ -1,7 +1,17 @@
-lazy val `sbt-build-scan-quickstart` = (project in file("."))
-  .settings(
-    Test / testOptions += Tests.Argument(TestFrameworks.MUnit, "+l"),
-    libraryDependencies ++= Seq(
-      "org.scalameta" %% "munit" % "1.3.7" % Test
-    )
-  )
+
+android {
+    // Konfigurasi android lainnya tetap dipertahankan
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(
+            org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+        )
+    }
+}
